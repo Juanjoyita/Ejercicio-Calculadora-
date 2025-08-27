@@ -4,17 +4,18 @@ prog: expr EOF ;
 
 expr
     : expr ('+' | '-') term     # SumRes
-    | term                      
+    | term                      # ToTerm
     ;
 
 term
     : term ('*' | '/') power    # MultDiv
-    | power                     
+    | power                     # ToPower
     ;
 
 power
     : factor '^' power          # Potencia   
-    | factor                    
+    | factor                    # ToFactor
+
     ;
 
 factor
@@ -24,7 +25,7 @@ factor
     | NUMBER                    # Numero
     | ID                        # Variable
     ;
-    
+
 funcion
     : ID '(' expr ')'           # FuncionBasica
     ;
